@@ -43,6 +43,14 @@ public class Etudiant {
     @Enumerated(EnumType.STRING)
     private Genre genre;
 
+    @Schema(
+            description = "Adresse email de l'étudiant",
+            example = "abdoulaye.bâ@ept.edu.sn"
+    )
+    private String email;
+
+    private String motDePasse;
+
     private LocalDate dateNaissance;
 
     private LocalDateTime dateModification;

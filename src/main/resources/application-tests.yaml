@@ -1,7 +1,9 @@
 tests:
   nbEtudiants: 10000
+  tauxHomme: 0.45
+  tauxSN: 0.97
 
-scalirite:
+scolarite:
   responsable:
     prenom: Salif
     nom: Sène

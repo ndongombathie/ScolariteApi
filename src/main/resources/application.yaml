@@ -12,10 +12,11 @@ spring:
     show-sql: true
   profiles:
     active:
-      - ${SCOLARITE_RUN_ENV}
-      - ${SCOLARITE_DB_ENV}
+      - ${SCOLARITE_RUN_ENV:dev}
+      - ${SCOLARITE_DB_ENV:dev}
 server:
   port: 8090
+  
 scalirite:
   responsable:
     prenom: Madame

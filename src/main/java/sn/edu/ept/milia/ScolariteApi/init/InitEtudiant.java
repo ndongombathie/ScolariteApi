@@ -12,7 +12,6 @@ import sn.edu.ept.milia.ScolariteApi.entities.Genre;
 import sn.edu.ept.milia.ScolariteApi.repositories.EtudiantRepository;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.Random;
 
 @Slf4j
@@ -24,9 +23,11 @@ public class InitEtudiant implements CommandLineRunner {
     @Value("${tests.nbEtudiants}")
     private Integer nbEtudiantsToCreate;
 
-    private Double tauxHomme=0.45;
+    @Value("${tests.tauxHomme}")
+    private Double tauxHomme;
 
-    private Double tauxSN=0.97;
+    @Value("${tests.tauxSN}")
+    private Double tauxSN;
 
 
     private final EtudiantRepository etudiantRepository;
@@ -41,7 +42,8 @@ public class InitEtudiant implements CommandLineRunner {
             log.warn("Pas d'étudiant en base de données");
             log.warn("Début creation automatique de {} étudiants",nbEtudiantsToCreate);
             for (int i = 0; i < nbEtudiantsToCreate; i++) {
-                Etudiant e=generateEtudiant();
+                Etudiant e = generateEtudiant();
+                e.setEmail(e.getPrenom().toLowerCase()+"."+e.getNom().toLowerCase()+""+i+"@ept.edu.sn");
                 etudiantRepository.save(e);
                 log.info("etudiant genere : {}",e);
             }
@@ -56,6 +58,7 @@ public class InitEtudiant implements CommandLineRunner {
         String[] nomsTab;
         String[] prenomsTab;
         Genre genre;
+
         if(Math.random()<tauxSN){
             e.setIsSenegalais(true);
             nomsTab=DataGenUtils.NOMS_SN;
@@ -77,14 +80,17 @@ public class InitEtudiant implements CommandLineRunner {
                 genre=Genre.FEMININ;
             }
         }
+
         e.setPrenom(randomValue(prenomsTab));
         e.setNom(randomValue(nomsTab));
         e.setGenre(genre);
+        e.setDateNaissance(LocalDate.of(1991+new Random().nextInt(11),1+new Random().nextInt(12),1+new Random().nextInt(28)));
+        e.setMotDePasse(DataGenUtils.generateRandomString(5));
         return e;
     }
 
     private String randomValue(String[] tab){
-        Random random=new Random();
+        Random random = new Random();
         int pos=random.nextInt(tab.length);
         return tab[pos];
     }

@@ -1,5 +1,7 @@
 package sn.edu.ept.milia.ScolariteApi.init;
 
+import java.util.Random;
+
 public class DataGenUtils {
     public static final String[] PRENOMS_H_SN = {
             "Amadou", "Mamadou", "Ibrahima", "Ousmane", "Abdoulaye",
@@ -178,4 +180,22 @@ public class DataGenUtils {
             "Mohamed", "Ahmed", "Youssef", "Omar", "Ali",
             "Amine", "Karim", "Mehdi", "Rachid", "Khalil"
     };
+
+    public static String generateRandomString(int i) {
+
+        String motDePasse = new String();
+        
+        String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+        Random random = new Random();
+
+        for (int j = 0; j < i; j++) {
+                
+            int index = random.nextInt(characters.length());
+
+            motDePasse += characters.charAt(index);
+        }
+
+        return motDePasse;
+    }
 }
