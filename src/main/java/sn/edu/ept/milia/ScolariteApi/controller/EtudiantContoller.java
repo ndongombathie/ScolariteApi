@@ -29,7 +29,7 @@ public class EtudiantContoller {
     public Etudiant getById(@PathVariable Integer id){
         Optional<Etudiant> res=etudiantService.findById(id);
         if(res.isPresent()){
-            Etudiant etudiant=res.get();
+            Etudiant etudiant = res.get();
             return  etudiant;
         }
         return null;

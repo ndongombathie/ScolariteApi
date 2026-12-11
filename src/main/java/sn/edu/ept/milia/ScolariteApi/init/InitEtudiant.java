@@ -43,7 +43,7 @@ public class InitEtudiant implements CommandLineRunner {
             log.warn("Début creation automatique de {} étudiants",nbEtudiantsToCreate);
             for (int i = 0; i < nbEtudiantsToCreate; i++) {
                 Etudiant e = generateEtudiant();
-                e.setEmail(e.getPrenom().toLowerCase()+"."+e.getNom().toLowerCase()+""+i+"@ept.edu.sn");
+                e.setEmail(e.getPrenom().toLowerCase().replace(" ","")+"."+e.getNom().toLowerCase()+""+i+"@ept.edu.sn");
                 etudiantRepository.save(e);
                 log.info("etudiant genere : {}",e);
             }
@@ -58,6 +58,7 @@ public class InitEtudiant implements CommandLineRunner {
         String[] nomsTab;
         String[] prenomsTab;
         Genre genre;
+        Random random = new Random();
 
         if(Math.random()<tauxSN){
             e.setIsSenegalais(true);
@@ -84,7 +85,7 @@ public class InitEtudiant implements CommandLineRunner {
         e.setPrenom(randomValue(prenomsTab));
         e.setNom(randomValue(nomsTab));
         e.setGenre(genre);
-        e.setDateNaissance(LocalDate.of(1991+new Random().nextInt(11),1+new Random().nextInt(12),1+new Random().nextInt(28)));
+        e.setDateNaissance(LocalDate.of(1991+random.nextInt(11), 1+random.nextInt(12), 1+random.nextInt(28)));
         e.setMotDePasse(DataGenUtils.generateRandomString(5));
         return e;
     }
